@@ -158,6 +158,7 @@ footer{background:#111;color:rgba(255,255,255,.6);text-align:center;padding:26px
 .reel .snd svg{width:18px;height:18px}
 .dep-grid{display:grid;gap:16px;justify-content:center;grid-template-columns:minmax(0,360px)}
 @media (min-width:760px){.dep-grid.n2{grid-template-columns:repeat(2,minmax(0,340px))}.dep-grid.n3{grid-template-columns:repeat(3,minmax(0,320px))}}
+.dep-grid iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:20px;background:#000}
 .dep-grid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(10,9,8,.94);padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -196,7 +197,7 @@ var SITE = {
     { nome: "Aniversário infantil", foto: "i_c", texto: "Cada sorriso e cada descoberta da festa, para reviver sempre." }
   ],
   /* vídeos (pasta videos do repositório "propostas", nome sem .mp4) */
-  DEPOIMENTOS: ["depoimento-1", "depoimento-2"],
+  DEPOIMENTOS: ["depoimento-1", "depoimento-2", "yt:1DXplPHw80s"],
   VIDEOS: [
     { arquivo: "casamento-1", titulo: "Casamento" },
     { arquivo: "trend-1", titulo: "Trend" },
@@ -270,7 +271,7 @@ var SITE = {
     (SITE.YOUTUBE ? '<a class="rede" href="' + esc(SITE.YOUTUBE) + '" target="_blank" rel="noopener">' + YTI + "<b>YouTube</b><span>Vídeos e eventos</span><i>Inscrever-se</i></a>" : "") + "</div></div></section>" +
 
     (SITE.DEPOIMENTOS.length ? '<section class="sec" id="depoimentos" data-vid><div class="wrap"><div class="sec-head rv"><div class="spaced" style="color:var(--muted)">Quem viveu conta</div><h2 class="script">Depoimento' + (SITE.DEPOIMENTOS.length > 1 ? "s" : "") + '</h2></div><div class="dep-grid n' + Math.min(SITE.DEPOIMENTOS.length, 3) + '">' +
-      SITE.DEPOIMENTOS.map(function (k) { return '<video class="rv" src="' + A("videos/" + k + ".mp4") + '" poster="' + A("videos/" + k + ".jpg") + '" controls playsinline preload="none"></video>'; }).join("") +
+      SITE.DEPOIMENTOS.map(function (k) { if (/^yt:/.test(k)) return '<iframe class="rv" src="https://www.youtube-nocookie.com/embed/' + k.slice(3) + '?rel=0&playsinline=1" title="Depoimento" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return '<video class="rv" src="' + A("videos/" + k + ".mp4") + '" poster="' + A("videos/" + k + ".jpg") + '" controls playsinline preload="none"></video>'; }).join("") +
       "</div></div></section>" :
     '<section class="sec"><div class="wrap"><div class="testi rv"><div class="mark" aria-hidden="true">“</div><blockquote>Agradeço pelo seu trabalho e da equipe que se dedicou a noite toda registrando os momentos. Obrigada por fazer parte do meu sonho. Vocês foram incríveis!</blockquote><cite>Noiva atendida pela Durães Fotografia</cite></div></div></section>') +
 
