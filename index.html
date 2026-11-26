@@ -133,6 +133,12 @@ h1,h2,h3{margin:0;font-weight:400}
 .cta h2{font-size:clamp(3rem,9vw,5rem);max-width:13ch}
 .cta p{margin:0;max-width:48ch;opacity:.9;font-weight:300}
 .cta .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.redes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin:0 auto}
+.rede{display:grid;gap:6px;justify-items:center;text-align:center;padding:30px 22px;border:1px solid var(--line);border-radius:20px;background:var(--paper-2);text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s}
+.rede:hover{transform:translateY(-3px);border-color:var(--gold)}
+.rede svg{width:34px;height:34px;color:var(--gold)}
+.rede b{font-weight:600;letter-spacing:.04em}.rede span{color:var(--muted);font-size:.9rem}
+.rede i{font-style:normal;margin-top:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:20px}
 .socials a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;letter-spacing:.14em;font-size:.82rem;min-height:44px;opacity:.9}
 .socials svg{width:20px;height:20px}
@@ -180,6 +186,7 @@ var SITE = {
   WHATSAPP: "19992460216",
   INSTAGRAM: "duraesfotografiax",
   FACEBOOK: "duraesfotografiax",
+  YOUTUBE: "",   // link do canal, ex.: "https://www.youtube.com/@seucanal" (vazio = card some)
   PORTFOLIO: "portfolio.html",   // página de portfólio do próprio site
   CAPA: ["party", "q_hero", "w_a", "i_a", "hero"],
   SERVICOS: [
@@ -210,6 +217,7 @@ var SITE = {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function wa(msg) { return "https://wa.me/55" + SITE.WHATSAPP + "?text=" + encodeURIComponent(msg); }
   var WA_GERAL = wa("Olá! Vim pelo site da Durães Fotografia e gostaria de um orçamento.");
+  var YTI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800ZM9.800 15.200V8.800l5.700 3.200-5.700 3.200Z"/></svg>';
   var IC = {
     mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>',
     som: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
@@ -256,6 +264,10 @@ var SITE = {
     '<div class="pid"><img src="' + F("cerimonialista-logo") + '" alt="Logo Sttif Cerimonial"><div><b>Sttif Cerimonial</b><span>Cerimonial com Letícia Sttif</span></div></div>' +
     "<p>Para o seu dia ser ainda mais leve, indicamos com carinho a equipe da Letícia. Enquanto vocês aproveitam, ela cuida do cronograma, dos fornecedores e da recepção dos convidados.</p>" +
     '<a class="btn dark" href="https://wa.me/5519983436377?text=' + encodeURIComponent("Olá, Letícia! Vim pelo site da Durães Fotografia e gostaria de saber mais sobre o cerimonial.") + '" target="_blank" rel="noopener">' + IC.wa + "Falar com a Letícia</a></div></div></div></section>" +
+
+    '<section class="sec" id="redes" style="padding:70px 0"><div class="wrap"><div class="sec-head rv" style="text-align:center;justify-items:center"><div class="spaced" style="color:var(--muted)">Acompanhe a gente</div><h2 class="script">Nossas redes</h2><p>Veja nossos trabalhos, bastidores e eventos de perto.</p></div><div class="redes rv">' +
+    '<a class="rede" href="https://www.instagram.com/' + SITE.INSTAGRAM + '" target="_blank" rel="noopener">' + IC.ig + "<b>Instagram</b><span>@" + SITE.INSTAGRAM + "</span><i>Seguir</i></a>" +
+    (SITE.YOUTUBE ? '<a class="rede" href="' + esc(SITE.YOUTUBE) + '" target="_blank" rel="noopener">' + YTI + "<b>YouTube</b><span>Vídeos e eventos</span><i>Inscrever-se</i></a>" : "") + "</div></div></section>" +
 
     (SITE.DEPOIMENTOS.length ? '<section class="sec" id="depoimentos" data-vid><div class="wrap"><div class="sec-head rv"><div class="spaced" style="color:var(--muted)">Quem viveu conta</div><h2 class="script">Depoimento' + (SITE.DEPOIMENTOS.length > 1 ? "s" : "") + '</h2></div><div class="dep-grid n' + Math.min(SITE.DEPOIMENTOS.length, 3) + '">' +
       SITE.DEPOIMENTOS.map(function (k) { return '<video class="rv" src="' + A("videos/" + k + ".mp4") + '" poster="' + A("videos/" + k + ".jpg") + '" controls playsinline preload="none"></video>'; }).join("") +
